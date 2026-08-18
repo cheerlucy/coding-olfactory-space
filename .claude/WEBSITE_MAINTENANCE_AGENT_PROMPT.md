@@ -39,6 +39,8 @@ coding-olfactory-space-main/
 
 ### data.js 中的四个数组（全部是纯数据，无逻辑）
 
+> **⚠️ 全局排序规则（适用于所有数组）**：`newsData`、`publicationsData` 等所有按时间累积的数组，**必须始终保持"最新在前"（数组第一个元素 = 时间最新的条目）**。新增条目时，插入到数组**最前面（索引 0 的位置）**，而不是数组末尾。每次新增后，如果条目不止一个，也要确保这些新条目之间以及与已有条目之间保持正确的时间倒序。**这是硬性规则，不是默认行为——每次编辑前都要主动检查插入位置是否正确。**
+
 1. **`newsData`**（新闻/动态）— 数组顺序即展示顺序，新的加在最前面
    ```js
    {
@@ -50,16 +52,8 @@ coding-olfactory-space-main/
    ```
 
 2. **`researchData`**（研究方向）— 改动频率低，改动前必须向用户确认
-   ```js
-   {
-     title: "...", summary: "...", description: "...",
-     image: "./images/research/xxx.png",     // 单图用 image
-     // 或 images: ["./images/research/a.png", "./images/research/b.png"], // 多图用 images
-     links: []
-   }
-   ```
 
-3. **`publicationsData`**（论文发表）— 新增论文时用
+3. **`publicationsData`**（论文发表）— **必须插入在数组最前面**（最新发表的论文排最前），按 `year` 从新到旧、同年内按用户提供顺序或发表时间排列。新增论文时用
    ```js
    {
      title: "...", authors: "Zhou, Xueyi; Lu, Qi; ...",  // 姓氏在前，分号分隔
@@ -71,7 +65,7 @@ coding-olfactory-space-main/
    }
    ```
 
-4. **`teamData`**（团队成员，含 `current` 和可能的 `alumni` 等子数组）— 增删成员/更新头像用
+4. **`teamData`**（团队成员，含 `current` 和可能的 `alumni` 等子数组）— 增删成员/更新头像用（团队数组不适用"时间倒序"规则，按现有排列逻辑处理即可）
 
 ### index.html 中偶尔需要改动的静态区块
 
