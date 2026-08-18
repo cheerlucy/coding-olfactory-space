@@ -67,6 +67,84 @@ const researchData = [
 // Publications Data (19 papers with complete information)
 const publicationsData = [
     {
+        title: "PlayScent: Exploring Olfactory Texture Across Scent Delivery Methods",
+        authors: "Lee, Chih-Hung; Zhang, Yu; Wei, Suhang; Yang, Yuling; Zheng, Siqi; Lu, Qi",
+        journal: "Proceedings of the 2026 Designing Interactive Systems Conference",
+        year: 2026,
+        link: "https://dl.acm.org/doi/full/10.1145/3800645.3812963",
+        doi: "https://doi.org/10.1145/3800645.3812963",
+        images: [
+            "./images/publications/playscent-1.png",
+            "./images/publications/playscent-2.png"
+        ],
+        bibtex: `@inproceedings{10.1145/3800645.3812963,
+author = {Lee, Chih-Hung and Zhang, Yu and Wei, Suhang and Yang, Yuling and Zheng, Siqi and Lu, Qi},
+title = {PlayScent: Exploring Olfactory Texture Across Scent Delivery Methods},
+year = {2026},
+isbn = {9798400725630},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3800645.3812963},
+doi = {10.1145/3800645.3812963},
+booktitle = {Proceedings of the 2026 Designing Interactive Systems Conference},
+pages = {947–959},
+numpages = {13},
+keywords = {Olfactory display, Scent delivery methods, Olfactory perception, Design materials, Embodied sensations},
+series = {DIS '26}
+}`
+    },
+    {
+        title: "BernO: A Breath-Driven Odor Display for Spatial Olfactory Interaction in VR",
+        authors: "Zhang, Yu; Lee, Chih-Hung; Cai, Jingtong; Hou, Yaqing; Zheng, Siqi; Xu, Qianyao; Lu, Qi",
+        journal: "Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+        year: 2026,
+        link: "https://dl.acm.org/doi/full/10.1145/3772318.3791360",
+        doi: "https://doi.org/10.1145/3772318.3791360",
+        images: [
+            "./images/publications/BernO-1.png",
+            "./images/publications/BernO-2.png"
+        ],
+        bibtex: `@inproceedings{10.1145/3772318.3791360,
+author = {Zhang, Yu and Lee, Chih-Hung and Cai, Jingtong and Hou, Yaqing and Zheng, Siqi and Xu, Qianyao and Lu, Qi},
+title = {BernO: A Breath-Driven Odor Display for Spatial Olfactory Interaction in VR},
+year = {2026},
+isbn = {9798400722783},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3772318.3791360},
+doi = {10.1145/3772318.3791360},
+booktitle = {Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems},
+articleno = {567},
+numpages = {18},
+keywords = {Odor Display, Spatial Olfactory Interaction, Virtual Reality},
+series = {CHI '26}
+}`
+    },
+    {
+        title: "Electronic nose system for real-time burnt odor detection and multi-stage cooking recognition in smart ovens",
+        authors: "Yu, Gang; Sun, Yuchi; Han, Haoxuan; Lan, Yang; Guo, Tao; Liu, Yulei; Han, Bangqiang; Huang, Xinjian; Xi, Wei; Cheng, Yan; Lu, Qi; Yang, Jia-Wei; Xu, Yingqing",
+        journal: "Sensors and Actuators B: Chemical",
+        year: 2026,
+        link: "https://www.sciencedirect.com/science/article/abs/pii/S0925400526007392",
+        doi: "https://doi.org/10.1016/j.snb.2026.140161",
+        images: [
+            "./images/publications/burnt-odor-oven-1.png",
+            "./images/publications/burnt-odor-oven-2.png"
+        ],
+        bibtex: `@article{YU2026140161,
+title = {Electronic nose system for real-time burnt odor detection and multi-stage cooking recognition in smart ovens},
+journal = {Sensors and Actuators B: Chemical},
+volume = {465},
+pages = {140161},
+year = {2026},
+issn = {0925-4005},
+doi = {https://doi.org/10.1016/j.snb.2026.140161},
+url = {https://www.sciencedirect.com/science/article/pii/S0925400526007392},
+author = {Gang Yu and Yuchi Sun and Haoxuan Han and Yang Lan and Tao Guo and Yulei Liu and Bangqiang Han and Xinjian Huang and Wei Xi and Yan Cheng and Qi Lu and Jia-Wei Yang and Yingqing Xu},
+keywords = {Electronic nose, Burnt odor, Cooking recognition, Machine learning, Real-time detection},
+}`
+    },
+    {
         title: "\"Where Does This Strange Smell Come from?\": Enabling Conversational Interfaces for Artificial Olfaction",
         authors: "Zhou, Xueyi; Lu, Qi; Chae, Dong-Kyu",
         journal: "Findings of the Association for Computational Linguistics: EMNLP 2025",
