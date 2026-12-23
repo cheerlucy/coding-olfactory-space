@@ -4,7 +4,6 @@ const newsData = [
         date: "2026-12-17",
         title: "Two Papers Accepted at CHI 2027!",
         description: "Congratulations to all our co-authors on both papers! <em>Sniffing Like a Pet</em> explores how pet robots can communicate through sniffing gestures. <em>ScentRemix</em> lets people reshape a scent by describing the changes they want.",
-        credits: "Gang Yu is the first author of <em>Sniffing Like a Pet</em>. Chih-Hung Lee and Yu Zhang share first authorship of <em>ScentRemix</em>.",
         link: ""
     },
     {
