@@ -1,6 +1,36 @@
 ﻿// News Data
 const newsData = [
     {
+        date: "2026-12-17",
+        title: "Two Papers Accepted at CHI 2027!",
+        description: "Congratulations to our first authors, <strong>Gang Yu</strong> and <strong>Chih-Hung Lee</strong>! Gang’s <em>Sniffing Like a Pet</em> explores how pet robots can express what they smell through movement. Chih-Hung’s <em>ScentRemix</em> lets people edit a scent by describing how they want it to change. Thank you to all our co-authors!",
+        link: ""
+    },
+    {
+        date: "2026-11",
+        title: "Two Papers with Hanyang University",
+        description: "Congratulations to <strong>Xueyi Zhou</strong> on two first-author papers! <a href='#daily52' class='text-teal-700 hover:underline'>Daily52</a>, published at CIKM 2026, captures the scents of 52 everyday items in open air. <a href='#amazona' class='text-teal-700 hover:underline'>Amazona</a>, published at ICHEC 2026, lets people search for perfumes using a scent they already like.",
+        link: ""
+    },
+    {
+        date: "2026-10",
+        title: "Smello Published in IEEE Transactions on Human-Machine Systems",
+        description: "Congratulations to <strong>Gang Yu</strong> and the team! Smello pairs an electronic nose with a language model so people can ask what they smell at home and follow up by voice.",
+        link: "https://doi.org/10.1109/THMS.2026.3737205"
+    },
+    {
+        date: "2026-09-21",
+        title: "Our Olfactory Computing Research on CCTV-10",
+        description: "CCTV-10’s <em>Innovation in Progress</em> visited Tsinghua’s Future Laboratory to see how our team uses a camera-like device to capture scents.",
+        link: "https://tv.cctv.com/2026/09/21/VIDERbjfDX5UL5mYsCdIaVCd260921.shtml"
+    },
+    {
+        date: "2026-05-17",
+        title: "Three Papers at IEEE ISOEN 2026",
+        description: "Congratulations to <strong>Chih-Hung Lee</strong>, <strong>Xueyi Zhou</strong>, and <strong>Gang Yu</strong>! Their papers explore how to recreate fruit scents, classify sauces using a model inspired by insect olfaction, and detect how odors spread.",
+        link: "https://www.isoen2026.org/"
+    },
+    {
         date: "2025-09-19",
         title: "CHI Submission Complete",
         description: "CHI submission work for this year has been successfully completed. Best wishes to everyone for ideal review results :D",
@@ -30,48 +60,163 @@ const newsData = [
 const researchData = [
     {
         title: "Bio-inspired Olfactory Systems: Learning from Nature's Chemical Intelligence",
-        summary: "Drawing inspiration from biological olfactory mechanisms to design novel biomimetic sensors and electronic nose systems, pushing artificial olfaction from 'sensor arrays' toward 'perception systems'.",
+        summary: "We draw on insect olfactory circuits to help electronic noses distinguish similar smells, from one sauce to another. We also study how odors change as they travel through air or as food cooks in an oven.",
         description: "Olfactory systems in nature—whether insect antennae, mammalian nasal cavities, or aquatic chemoreceptors—demonstrate remarkable sensitivity, selectivity, and robustness under extreme constraints of size and energy consumption. I have long been fascinated by these biological olfactory mechanisms and seek to translate them into engineerable artificial systems. In this direction, I focus on drawing inspiration from the structure, perception strategies, and information encoding methods of biological olfaction to design novel biomimetic sensors and electronic nose systems. The research goes beyond simply creating 'more sensitive sensors'—it explores design paradigms closer to natural olfaction, such as distributed sensing, dynamic sampling, selective response, and system-level coordination, pushing artificial olfaction from 'sensor arrays' toward 'perception systems'.",
         image: "./images/research/bio-inspired.png",
-        links: []
+        links: [
+            { id: "isoen-sauce", label: "Insect-inspired classification" },
+            { id: "isoen-context", label: "Odor context" },
+            { id: "smart-oven", label: "Smart ovens" }
+        ]
     },
     {
         title: "Olfaction-Enhanced Multisensory HCI: Design Tools for More",
-        summary: "Building open-source olfactory interface design toolkits and platforms to make olfaction a design material supported by tools, for more users, scenarios, and complexity.",
+        summary: "We build tools that let designers work with scent. BernO uses each breath to deliver spatial cues in VR, while PlayScent compares how 23 delivery conditions change the way a scent feels.",
         description: "In multisensory human-computer interaction, olfaction has long been neglected—not because it is unimportant, but because it is difficult to design, control, and reuse. Our core vision is to make olfaction a design material supported by tools, just like vision and sound. Around this goal, we continuously build and open-source olfactory interface design toolkits and platforms, focusing on design tools for more—for more users (people with different abilities and perceptual differences), for more scenarios (VR/AR, gaming, health, education, public spaces, etc.), and for more complexity (AI-driven, cross-modal alignment, dynamic and contextualized scents). We believe that only when olfaction is integrated into mature design toolchains can it truly enter the daily workflow of designers, developers, and researchers.",
         images: [
             "./images/research/hci-1.png",
             "./images/research/hci-2.png"
         ],
-        links: []
+        links: [
+            { id: "berno", label: "BernO" },
+            { id: "playscent", label: "PlayScent" }
+        ]
     },
     {
         title: "Embodied Olfaction & Multimodal Foundation Models: Adding Chemical Perception to Intelligent Agents",
-        summary: "Integrating olfaction into wearable devices, mixed reality systems, and robotic platforms, combining with multimodal foundation models to enable truly embodied chemical perception.",
+        summary: "How can a machine tell us what it smells? Our work ranges from Smello, a home assistant that answers spoken questions about odors, to pet robots that communicate through sniffing gestures.",
         description: "I firmly believe that olfaction can bring a unique and irreplaceable dimension of chemical perception to embodied interaction systems and intelligent agents, filling the inherent blind spots of vision, hearing, and touch in the real world. This research direction focuses on how olfaction can be integrated into wearable devices, mixed reality systems, and robotic platforms, and further combined with multimodal foundation models. For example: wearable assistive olfactory systems that help humans perceive invisible risks and environmental states; home or service robots that use smell to judge the degree of food burning, cooking progress, and the quality and ripeness of fruits and vegetables. What we explore is not just 'one more sensor,' but how olfaction participates in embodied perception, decision-making, and interaction loops, becoming a truly meaningful part of multimodal intelligent models.",
         images: [
             "./images/research/embodied-1.png",
             "./images/research/embodied-2.png"
         ],
-        links: []
+        links: [
+            { id: "smello", label: "Smello" }
+        ]
     },
     {
         title: "Coding Olfactory Space, AI Perfumery & Smell Reconstruction: Toward Scaling Laws in Olfaction",
-        summary: "Exploring scaling laws in olfaction through large-scale artificial olfaction datasets, enabling AI to not only recognize odors but also understand and create them.",
+        summary: "Daily52 records how everyday items smell in open air. With Amazona, people can use a physical scent to search for perfumes. We also study how to estimate the proportions of ingredients in a scent mixture.",
         description: "Understanding how odors are encoded, combined, perceived, and reproduced is the ultimate question in the minds of almost all olfactory researchers. In this direction, we attempt to decode the olfactory encoding space and explore the possibilities of AI perfumery, odor perception reconstruction, and generative models. Our core belief is that scaling laws also exist in the field of olfaction—but they need to be built on generalizable, large-scale artificial olfaction datasets. By systematically collecting artificial olfaction data and combining chemical information, perceptual descriptions, and multimodal learning methods, we hope to push olfactory research from 'small samples and strong empirical dependence' toward a new stage of 'scalable, transferable, and generalizable,' enabling AI not only to 'recognize odors' but also to 'understand and create odors'.",
         image: "./images/research/decoding.png",
-        links: []
+        links: [
+            { id: "daily52", label: "Daily52" },
+            { id: "amazona", label: "Amazona" },
+            { id: "isoen-fruit", label: "Scent recreation" }
+        ]
     }
 ];
 
-// Publications Data (19 papers with complete information)
+// Publications, newest first
 const publicationsData = [
     {
+        id: "amazona",
+        title: "Amazona: Scent-as-Query for Interactive Perfume Discovery",
+        authors: "Zhou, Xueyi; Lu, Qi; Chae, Dong-Kyu",
+        journal: "International Conference on Human-Engaged Computing (ICHEC 2026)",
+        year: 2026,
+        publisher: "https://www.ichec2026.com/downloads/program/ICHEC%202026%20Program%20Book.pdf#page=21",
+        publisherLabel: "Conference program",
+        images: [
+            "./images/publications/amazona-1.webp",
+            "./images/publications/amazona-2.webp"
+        ],
+        imageAlts: [
+            "Amazona’s mobile electronic nose, search interface and ranking system",
+            "Perfume recommendations in Amazona’s search interface"
+        ],
+        bibtex: `@inproceedings{zhou2026amazona,
+  author = {Zhou, Xueyi and Lu, Qi and Chae, Dong-Kyu},
+  title = {{Amazona: Scent-as-Query for Interactive Perfume Discovery}},
+  booktitle = {International Conference on Human-Engaged Computing (ICHEC 2026)},
+  year = {2026}
+}`
+    },
+    {
+        id: "daily52",
+        title: "Daily52: An Air-exposed Smell Dataset for Real-world Odor Classification",
+        authors: "Zhou, Xueyi; Lu, Qi; Chae, Dong-Kyu",
+        journal: "Proceedings of the 35th ACM International Conference on Information and Knowledge Management",
+        year: 2026,
+        doi: "https://doi.org/10.1145/3799682.3840178",
+        publisher: "https://dl.acm.org/doi/10.1145/3799682.3840178",
+        images: [
+            "./images/publications/daily52-1.webp",
+            "./images/publications/daily52-2.webp"
+        ],
+        imageAlts: [
+            "A selection of everyday samples in the Daily52 dataset",
+            "Electronic nose signals for sealed samples and samples exposed to air"
+        ],
+        bibtex: `@inproceedings{zhou2026daily52,
+  author = {Zhou, Xueyi and Lu, Qi and Chae, Dong-Kyu},
+  title = {{Daily52: An Air-exposed Smell Dataset for Real-world Odor Classification}},
+  booktitle = {Proceedings of the 35th ACM International Conference on Information and Knowledge Management},
+  year = {2026},
+  pages = {9061--9066},
+  publisher = {Association for Computing Machinery},
+  doi = {10.1145/3799682.3840178},
+  url = {https://doi.org/10.1145/3799682.3840178}
+}`
+    },
+    {
+        id: "smello",
+        title: "Smello: An Odor-Sensing Home Assistant Driven by Electronic Nose and LLM Voice Feedback",
+        authors: "Yu, Gang; Dai, Diyang; Meng, Xianyi; Zhao, Hongyi; Xue, Yalin; Tang, Keyang; Lu, Qi",
+        journal: "IEEE Transactions on Human-Machine Systems",
+        year: 2026,
+        doi: "https://doi.org/10.1109/THMS.2026.3737205",
+        publisher: "https://ieeexplore.ieee.org/document/11733262/",
+        images: [
+            "./images/publications/smello-1.webp",
+            "./images/publications/smello-2.webp"
+        ],
+        imageAlts: [
+            "The Smello home assistant and odor samples in the user study",
+            "How Smello turns sensor readings into spoken feedback"
+        ],
+        bibtex: `@article{yu2026smello,
+  author = {Yu, Gang and Dai, Diyang and Meng, Xianyi and Zhao, Hongyi and Xue, Yalin and Tang, Keyang and Lu, Qi},
+  title = {{Smello: An Odor-Sensing Home Assistant Driven by Electronic Nose and LLM Voice Feedback}},
+  journal = {IEEE Transactions on Human-Machine Systems},
+  year = {2026},
+  pages = {1--10},
+  doi = {10.1109/THMS.2026.3737205},
+  url = {https://doi.org/10.1109/THMS.2026.3737205}
+}`
+    },
+    {
+        id: "smart-oven",
+        title: "Electronic nose system for real-time burnt odor detection and multi-stage cooking recognition in smart ovens",
+        authors: "Yu, Gang; Sun, Yuchi; Han, Haoxuan; Lan, Yang; Guo, Tao; Liu, Yulei; Han, Bangqiang; Huang, Xinjian; Xi, Wei; Cheng, Yan; Lu, Qi; Yang, Jia-Wei; Xu, Yingqing",
+        journal: "Sensors and Actuators B: Chemical",
+        year: 2026,
+        publisher: "https://www.sciencedirect.com/science/article/abs/pii/S0925400526007392",
+        doi: "https://doi.org/10.1016/j.snb.2026.140161",
+        images: [
+            "./images/publications/burnt-odor-oven-1.png",
+            "./images/publications/burnt-odor-oven-2.png"
+        ],
+        bibtex: `@article{YU2026140161,
+title = {Electronic nose system for real-time burnt odor detection and multi-stage cooking recognition in smart ovens},
+journal = {Sensors and Actuators B: Chemical},
+volume = {465},
+pages = {140161},
+year = {2026},
+issn = {0925-4005},
+doi = {10.1016/j.snb.2026.140161},
+url = {https://www.sciencedirect.com/science/article/pii/S0925400526007392},
+author = {Gang Yu and Yuchi Sun and Haoxuan Han and Yang Lan and Tao Guo and Yulei Liu and Bangqiang Han and Xinjian Huang and Wei Xi and Yan Cheng and Qi Lu and Jia-Wei Yang and Yingqing Xu},
+keywords = {Electronic nose, Burnt odor, Cooking recognition, Machine learning, Real-time detection},
+}`
+    },
+    {
+        id: "playscent",
         title: "PlayScent: Exploring Olfactory Texture Across Scent Delivery Methods",
         authors: "Lee, Chih-Hung; Zhang, Yu; Wei, Suhang; Yang, Yuling; Zheng, Siqi; Lu, Qi",
         journal: "Proceedings of the 2026 Designing Interactive Systems Conference",
         year: 2026,
-        link: "https://dl.acm.org/doi/full/10.1145/3800645.3812963",
+        publisher: "https://dl.acm.org/doi/full/10.1145/3800645.3812963",
         doi: "https://doi.org/10.1145/3800645.3812963",
         images: [
             "./images/publications/playscent-1.png",
@@ -87,18 +232,100 @@ address = {New York, NY, USA},
 url = {https://doi.org/10.1145/3800645.3812963},
 doi = {10.1145/3800645.3812963},
 booktitle = {Proceedings of the 2026 Designing Interactive Systems Conference},
-pages = {947–959},
+pages = {947--959},
 numpages = {13},
 keywords = {Olfactory display, Scent delivery methods, Olfactory perception, Design materials, Embodied sensations},
 series = {DIS '26}
 }`
     },
     {
+        id: "isoen-sauce",
+        title: "An Insect Olfactory Circuit-Inspired Neural Network for Sauce Classification",
+        authors: "Zhou, Xueyi; Sun, Yuchi; Lu, Qi; Chae, Dong-Kyu",
+        journal: "2026 IEEE International Symposium on Olfaction and Electronic Nose (ISOEN)",
+        year: 2026,
+        doi: "https://doi.org/10.1109/ISOEN68725.2026.11665371",
+        publisher: "https://ieeexplore.ieee.org/document/11665371/",
+        images: [
+            "./images/publications/isoen-sauce-1.webp",
+            "./images/publications/isoen-sauce-2.webp"
+        ],
+        imageAlts: [
+            "Sauce samples and the fruit fly olfactory circuits that inspired InsectONet",
+            "Electronic nose responses to four ketchup samples"
+        ],
+        bibtex: `@inproceedings{zhou2026insect,
+  author = {Zhou, Xueyi and Sun, Yuchi and Lu, Qi and Chae, Dong-Kyu},
+  title = {{An Insect Olfactory Circuit-Inspired Neural Network for Sauce Classification}},
+  booktitle = {2026 IEEE International Symposium on Olfaction and Electronic Nose (ISOEN)},
+  year = {2026},
+  pages = {217--219},
+  publisher = {IEEE},
+  doi = {10.1109/ISOEN68725.2026.11665371},
+  url = {https://doi.org/10.1109/ISOEN68725.2026.11665371}
+}`
+    },
+    {
+        id: "isoen-fruit",
+        title: "Discrimination of Homologous Fruit Odors and Mixture Ratio Prediction for Scent Recreation",
+        authors: "Lee, Chih-Hung; Zhang, Yu; Yu, Guoao; Shi, Rong; Lu, Qi",
+        journal: "2026 IEEE International Symposium on Olfaction and Electronic Nose (ISOEN)",
+        year: 2026,
+        doi: "https://doi.org/10.1109/ISOEN68725.2026.11665271",
+        publisher: "https://ieeexplore.ieee.org/document/11665271/",
+        images: [
+            "./images/publications/isoen-fruit-1.webp",
+            "./images/publications/isoen-fruit-2.webp"
+        ],
+        imageAlts: [
+            "Fruit odor sampling chamber and sensor responses over time",
+            "Responses to mixtures of D-limonene and linalool in different proportions"
+        ],
+        bibtex: `@inproceedings{lee2026discrimination,
+  author = {Lee, Chih-Hung and Zhang, Yu and Yu, Guoao and Shi, Rong and Lu, Qi},
+  title = {{Discrimination of Homologous Fruit Odors and Mixture Ratio Prediction for Scent Recreation}},
+  booktitle = {2026 IEEE International Symposium on Olfaction and Electronic Nose (ISOEN)},
+  year = {2026},
+  pages = {372--374},
+  publisher = {IEEE},
+  doi = {10.1109/ISOEN68725.2026.11665271},
+  url = {https://doi.org/10.1109/ISOEN68725.2026.11665271}
+}`
+    },
+    {
+        id: "isoen-context",
+        title: "Odor Context Sensing: Dual-Dimension E-Nose Analysis on Odor Substances and Dispersion States",
+        authors: "Yu, Gang; Zhao, Hongyi; Yang, Jia-Wei; Tang, Keyang; Lu, Qi",
+        journal: "2026 IEEE International Symposium on Olfaction and Electronic Nose (ISOEN)",
+        year: 2026,
+        doi: "https://doi.org/10.1109/ISOEN68725.2026.11665287",
+        publisher: "https://ieeexplore.ieee.org/document/11665287/",
+        images: [
+            "./images/publications/isoen-context-1.webp",
+            "./images/publications/isoen-context-2.webp"
+        ],
+        imageAlts: [
+            "Experimental setup for fixed, passing and enclosed odor sources",
+            "Sensor responses to essential oil and coffee under three dispersion conditions"
+        ],
+        bibtex: `@inproceedings{yu2026context,
+  author = {Yu, Gang and Zhao, Hongyi and Yang, Jia-Wei and Tang, Keyang and Lu, Qi},
+  title = {{Odor Context Sensing: Dual-Dimension E-Nose Analysis on Odor Substances and Dispersion States}},
+  booktitle = {2026 IEEE International Symposium on Olfaction and Electronic Nose (ISOEN)},
+  year = {2026},
+  pages = {397--399},
+  publisher = {IEEE},
+  doi = {10.1109/ISOEN68725.2026.11665287},
+  url = {https://doi.org/10.1109/ISOEN68725.2026.11665287}
+}`
+    },
+    {
+        id: "berno",
         title: "BernO: A Breath-Driven Odor Display for Spatial Olfactory Interaction in VR",
         authors: "Zhang, Yu; Lee, Chih-Hung; Cai, Jingtong; Hou, Yaqing; Zheng, Siqi; Xu, Qianyao; Lu, Qi",
         journal: "Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
         year: 2026,
-        link: "https://dl.acm.org/doi/full/10.1145/3772318.3791360",
+        publisher: "https://dl.acm.org/doi/full/10.1145/3772318.3791360",
         doi: "https://doi.org/10.1145/3772318.3791360",
         images: [
             "./images/publications/BernO-1.png",
@@ -118,30 +345,6 @@ articleno = {567},
 numpages = {18},
 keywords = {Odor Display, Spatial Olfactory Interaction, Virtual Reality},
 series = {CHI '26}
-}`
-    },
-    {
-        title: "Electronic nose system for real-time burnt odor detection and multi-stage cooking recognition in smart ovens",
-        authors: "Yu, Gang; Sun, Yuchi; Han, Haoxuan; Lan, Yang; Guo, Tao; Liu, Yulei; Han, Bangqiang; Huang, Xinjian; Xi, Wei; Cheng, Yan; Lu, Qi; Yang, Jia-Wei; Xu, Yingqing",
-        journal: "Sensors and Actuators B: Chemical",
-        year: 2026,
-        link: "https://www.sciencedirect.com/science/article/abs/pii/S0925400526007392",
-        doi: "https://doi.org/10.1016/j.snb.2026.140161",
-        images: [
-            "./images/publications/burnt-odor-oven-1.png",
-            "./images/publications/burnt-odor-oven-2.png"
-        ],
-        bibtex: `@article{YU2026140161,
-title = {Electronic nose system for real-time burnt odor detection and multi-stage cooking recognition in smart ovens},
-journal = {Sensors and Actuators B: Chemical},
-volume = {465},
-pages = {140161},
-year = {2026},
-issn = {0925-4005},
-doi = {https://doi.org/10.1016/j.snb.2026.140161},
-url = {https://www.sciencedirect.com/science/article/pii/S0925400526007392},
-author = {Gang Yu and Yuchi Sun and Haoxuan Han and Yang Lan and Tao Guo and Yulei Liu and Bangqiang Han and Xinjian Huang and Wei Xi and Yan Cheng and Qi Lu and Jia-Wei Yang and Yingqing Xu},
-keywords = {Electronic nose, Burnt odor, Cooking recognition, Machine learning, Real-time detection},
 }`
     },
     {
@@ -544,84 +747,6 @@ keywords = {Electronic nose, Burnt odor, Cooking recognition, Machine learning, 
   booktitle={Proceedings of the Thirteenth International Conference on Tangible, Embedded, and Embodied Interaction},
   pages={45--54},
   year={2019}
-}`
-    },
-    {
-        title: "Electronic nose system for real-time burnt odor detection and multi-stage cooking recognition in smart ovens",
-        authors: "Yu, Gang; Sun, Yuchi; Han, Haoxuan; Lan, Yang; Guo, Tao; Liu, Yulei; Han, Bangqiang; Huang, Xinjian; Xi, Wei; Cheng, Yan; Lu, Qi; Yang, Jia-Wei; Xu, Yingqing",
-        journal: "Sensors and Actuators B: Chemical",
-        year: 2026,
-        link: "https://www.sciencedirect.com/science/article/abs/pii/S0925400526007392",
-        doi: "https://doi.org/10.1016/j.snb.2026.140161",
-        images: [
-            "./images/publications/burnt-odor-oven-1.png",
-            "./images/publications/burnt-odor-oven-2.png"
-        ],
-        bibtex: `@article{YU2026140161,
-title = {Electronic nose system for real-time burnt odor detection and multi-stage cooking recognition in smart ovens},
-journal = {Sensors and Actuators B: Chemical},
-volume = {465},
-pages = {140161},
-year = {2026},
-issn = {0925-4005},
-doi = {https://doi.org/10.1016/j.snb.2026.140161},
-url = {https://www.sciencedirect.com/science/article/pii/S0925400526007392},
-author = {Gang Yu and Yuchi Sun and Haoxuan Han and Yang Lan and Tao Guo and Yulei Liu and Bangqiang Han and Xinjian Huang and Wei Xi and Yan Cheng and Qi Lu and Jia-Wei Yang and Yingqing Xu},
-keywords = {Electronic nose, Burnt odor, Cooking recognition, Machine learning, Real-time detection},
-}`
-    },
-    {
-        title: "BernO: A Breath-Driven Odor Display for Spatial Olfactory Interaction in VR",
-        authors: "Zhang, Yu; Lee, Chih-Hung; Cai, Jingtong; Hou, Yaqing; Zheng, Siqi; Xu, Qianyao; Lu, Qi",
-        journal: "Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
-        year: 2026,
-        link: "https://dl.acm.org/doi/full/10.1145/3772318.3791360",
-        doi: "https://doi.org/10.1145/3772318.3791360",
-        images: [
-            "./images/publications/BernO-1.png",
-            "./images/publications/BernO-2.png"
-        ],
-        bibtex: `@inproceedings{10.1145/3772318.3791360,
-author = {Zhang, Yu and Lee, Chih-Hung and Cai, Jingtong and Hou, Yaqing and Zheng, Siqi and Xu, Qianyao and Lu, Qi},
-title = {BernO: A Breath-Driven Odor Display for Spatial Olfactory Interaction in VR},
-year = {2026},
-isbn = {9798400722783},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3772318.3791360},
-doi = {10.1145/3772318.3791360},
-booktitle = {Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems},
-articleno = {567},
-numpages = {18},
-keywords = {Odor Display, Spatial Olfactory Interaction, Virtual Reality},
-series = {CHI '26}
-}`
-    },
-    {
-        title: "PlayScent: Exploring Olfactory Texture Across Scent Delivery Methods",
-        authors: "Lee, Chih-Hung; Zhang, Yu; Wei, Suhang; Yang, Yuling; Zheng, Siqi; Lu, Qi",
-        journal: "Proceedings of the 2026 Designing Interactive Systems Conference",
-        year: 2026,
-        link: "https://dl.acm.org/doi/full/10.1145/3800645.3812963",
-        doi: "https://doi.org/10.1145/3800645.3812963",
-        images: [
-            "./images/publications/playscent-1.png",
-            "./images/publications/playscent-2.png"
-        ],
-        bibtex: `@inproceedings{10.1145/3800645.3812963,
-author = {Lee, Chih-Hung and Zhang, Yu and Wei, Suhang and Yang, Yuling and Zheng, Siqi and Lu, Qi},
-title = {PlayScent: Exploring Olfactory Texture Across Scent Delivery Methods},
-year = {2026},
-isbn = {9798400725630},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/3800645.3812963},
-doi = {10.1145/3800645.3812963},
-booktitle = {Proceedings of the 2026 Designing Interactive Systems Conference},
-pages = {947–959},
-numpages = {13},
-keywords = {Olfactory display, Scent delivery methods, Olfactory perception, Design materials, Embodied sensations},
-series = {DIS '26}
 }`
     }
 ];

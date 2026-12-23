@@ -20,6 +20,7 @@
         
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 4.5rem;
         }
         
         .hero-image {
@@ -129,6 +130,14 @@
             opacity: 1;
         }
 
+        .publication-card[id] .carousel-container {
+            background-color: white;
+        }
+
+        .publication-card[id] .carousel-image {
+            object-fit: contain;
+        }
+
         .carousel-button {
             position: absolute;
             top: 50%;
@@ -200,7 +209,7 @@
                 </button>
 
                 <!-- Desktop Navigation -->
-                <div class="hidden md:flex space-x-8">
+                <div class="hidden lg:flex space-x-8">
                     <button onclick="scrollToSection('hero')" class="text-gray-700 hover:text-teal-600 transition-colors">Home</button>
                     <button onclick="scrollToSection('about')" class="text-gray-700 hover:text-teal-600 transition-colors">About</button>
                     <button onclick="scrollToSection('research')" class="text-gray-700 hover:text-teal-600 transition-colors">Research</button>
@@ -212,7 +221,7 @@
                 </div>
 
                 <!-- Mobile menu button -->
-                <div class="md:hidden">
+                <div class="lg:hidden">
                     <button onclick="toggleMobileMenu()" id="mobile-menu-btn" class="text-gray-700 hover:text-teal-600">
                         <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -225,7 +234,7 @@
             </div>
 
             <!-- Mobile Navigation -->
-            <div id="mobile-menu" class="hidden md:hidden py-4 space-y-2">
+            <div id="mobile-menu" class="hidden lg:hidden py-4 space-y-2">
                 <button onclick="scrollToSection('hero'); toggleMobileMenu()" class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition-colors">Home</button>
                 <button onclick="scrollToSection('about'); toggleMobileMenu()" class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition-colors">About</button>
                 <button onclick="scrollToSection('research'); toggleMobileMenu()" class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition-colors">Research</button>
@@ -340,8 +349,11 @@
                                 </div>
                             </div>
                             
-                            <h3 class="mt-6 mb-3">Academic Affiliations</h3>
+                            <h3 class="mt-6 mb-3">Academic Affiliations &amp; Service</h3>
                             <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>Organizing Committee Member, <a class="text-teal-600 hover:underline" href="https://www.shanghaitech.edu.cn/en/2026/1015/c2389a1128133/page.htm" target="_blank" rel="noopener noreferrer">2026 Asian Chemosensory Meeting &amp; 2nd Annual Meeting of the Chinese Association for Chemosensation</a></li>
+                                <li>Program Committee Member, <a class="text-teal-600 hover:underline" href="https://uist.acm.org/2026/organizers/" target="_blank" rel="noopener noreferrer">ACM UIST 2026</a></li>
+                                <li>Local Organizing Committee Member, <a class="text-teal-600 hover:underline" href="https://www.isoen2026.org/organizing-committee/" target="_blank" rel="noopener noreferrer">IEEE ISOEN 2026</a></li>
                                 <li>Senior Member, China Computer Federation (CCF)</li>
                                 <li>Executive Member, CCF Technical Committee on Human-Computer Interaction</li>
                                 <li>Founding Member, Chinese Association for Chemosensation (CAChe)</li>
@@ -364,7 +376,7 @@
         <!-- Research & News Section -->
         <section id="research" class="py-16 bg-gray-50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-12 gap-8">
+                <div class="grid grid-cols-12 gap-y-8 md:gap-x-8">
                     <!-- Research Projects (Left Column - 8 columns) -->
                     <div class="col-span-12 md:col-span-8">
                         <h2 class="mb-8 pb-2 border-b border-black" style="line-height: 1.2;"><span style="font-size: 1.5em;"><strong>Research</strong></span></h2>
@@ -394,7 +406,7 @@
                         
                         <h2 id="news" class="text-2xl font-bold mb-6 pb-2 border-b border-black">News</h2>
                         
-                        <div style="max-height: 800px; overflow-y: auto;" class="space-y-4 pr-2" id="news-list">
+                        <div style="max-height: 800px; overflow-y: auto;" class="space-y-2 pr-2" id="news-list">
                             <!-- News items will be dynamically loaded here -->
                         </div>
                     </div>
@@ -646,7 +658,7 @@
     <footer class="bg-gray-900 text-white py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
-                <p class="mb-2 text-sm">&copy; 2025 COS Lab - Coding Olfactory Space. All rights reserved.</p>
+                <p class="mb-2 text-sm">&copy; 2026 COS Lab - Coding Olfactory Space. All rights reserved.</p>
                 <p class="text-gray-400 text-xs">Tsinghua University, Beijing, China</p>
             </div>
         </div>

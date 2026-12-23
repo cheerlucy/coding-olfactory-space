@@ -78,9 +78,10 @@ window.addEventListener('scroll', () => {
 function formatDate(dateString) {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', {
+        timeZone: 'UTC',
         year: 'numeric',
         month: 'long',
-        day: 'numeric'
+        day: dateString.length === 10 ? 'numeric' : undefined
     });
 }
 
@@ -88,7 +89,7 @@ function formatDate(dateString) {
 function loadNews() {
     const newsContainer = document.getElementById('news-list');
     newsContainer.innerHTML = newsData.map(item => `
-        <div class="news-item pb-4 border-b border-gray-200 last:border-0 hover:bg-gray-50 transition-colors p-3 rounded -mx-3">
+        <div class="news-item border-b border-gray-200 last:border-0 hover:bg-gray-50 transition-colors py-2 rounded">
             <div class="flex items-baseline gap-2 mb-2">
                 <span class="text-teal-600" style="font-size: 13px; font-weight: 600;">
                     ${formatDate(item.date)}
@@ -203,7 +204,7 @@ function loadResearch() {
         const images = project.images || (project.image ? [project.image] : []);
 
         return `
-            <div class="flex gap-4 mb-6">
+            <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-4 mb-6">
                 ${images.length > 0 ? (hasMultipleImages ? createResearchCarousel(images, index) : `
                     <div class="w-48 flex-shrink-0">
                         <img src="${project.image}" 
@@ -220,6 +221,13 @@ function loadResearch() {
                     <p class="text-gray-700 mb-2" style="font-size: 14px; line-height: 1.6;">
                         ${project.summary || project.description}
                     </p>
+                    ${project.links.length ? `
+                        <div class="flex flex-wrap gap-x-4 gap-y-1 mb-2 text-sm">
+                            ${project.links.map(paper => `
+                                <a href="#${paper.id}" class="text-teal-700 underline underline-offset-2 hover:text-teal-900">${paper.label}</a>
+                            `).join('')}
+                        </div>
+                    ` : ''}
                     ${project.summary ? `
                         <div>
                             <button onclick="toggleResearchDescription(${index})" 
@@ -319,18 +327,18 @@ function createCarousel(pub, index) {
         <div class="carousel-container" id="carousel-${index}">
             ${images.map((img, imgIndex) => `
                 <img src="${img}" 
-                     alt="${pub.title} - Image ${imgIndex + 1}" 
+                     alt="${(pub.imageAlts?.[imgIndex] || pub.title + ' - Image ' + (imgIndex + 1)).replace(/"/g, '&quot;')}"
                      class="carousel-image ${imgIndex === 0 ? 'active' : ''}" 
                      id="carousel-${index}-img-${imgIndex}"
                      onerror="this.src='https://via.placeholder.com/420x160?text=Image+Not+Available'">
             `).join('')}
             ${images.length > 1 ? `
-                <button class="carousel-button prev" onclick="prevCarouselImage(${index})">
+                <button class="carousel-button prev" aria-label="Previous figure" onclick="prevCarouselImage(${index})">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                     </svg>
                 </button>
-                <button class="carousel-button next" onclick="nextCarouselImage(${index})">
+                <button class="carousel-button next" aria-label="Next figure" onclick="nextCarouselImage(${index})">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                     </svg>
@@ -392,7 +400,7 @@ function goToCarouselImage(carouselIndex, imageIndex) {
 function loadPublications() {
     const pubContainer = document.getElementById('publications-list');
     pubContainer.innerHTML = publicationsData.map((pub, index) => `
-        <div class="publication-card bg-white p-6 rounded-lg shadow-sm mb-6">
+        <div ${pub.id ? `id="${pub.id}"` : ''} class="publication-card bg-white p-6 rounded-lg shadow-sm mb-6">
             <div class="grid md:grid-cols-3 gap-6">
                 <!-- Left: Image Carousel -->
                 <div class="md:col-span-1">
@@ -404,7 +412,7 @@ function loadPublications() {
                     <h3 class="text-lg font-semibold mb-2">${pub.title}</h3>
                     <p class="text-gray-600 text-sm mb-1">${pub.authors}</p>
                     <p class="text-gray-500 text-sm mb-3">
-                        <span class="italic">${pub.journal}</span>, ${pub.year}
+                        <span class="italic">${pub.journal}</span>${pub.journal.includes(String(pub.year)) ? '' : ', ' + pub.year}
                     </p>
                     
                     <!-- Beautiful Action Buttons -->
@@ -433,11 +441,11 @@ function loadPublications() {
                                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
                                 </svg>
-                                Publisher
+                                ${pub.publisherLabel || 'Publisher'}
                             </a>
                         ` : ''}
                         ${pub.bibtex ? `
-                            <button onclick='openBibtexModal(\`${pub.bibtex.replace(/`/g, '\\`')}\`, "${pub.title.replace(/"/g, '&quot;')}")' 
+                            <button onclick="openBibtexModal(publicationsData[${index}].bibtex, publicationsData[${index}].title)"
                                     class="inline-flex items-center text-gray-700 hover:text-gray-900 transition-colors text-sm font-medium cursor-pointer">
                                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
