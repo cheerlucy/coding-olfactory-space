@@ -3,19 +3,29 @@ const newsData = [
     {
         date: "2026-12-17",
         title: "Two Papers Accepted at CHI 2027!",
-        description: "Congratulations to our first authors, <strong>Gang Yu</strong> and <strong>Chih-Hung Lee</strong>! Gang’s <em>Sniffing Like a Pet</em> explores how pet robots can express what they smell through movement. Chih-Hung’s <em>ScentRemix</em> lets people edit a scent by describing how they want it to change. Thank you to all our co-authors!",
+        description: "Congratulations to all our co-authors on both papers! <em>Sniffing Like a Pet</em> explores how pet robots can communicate through sniffing gestures. <em>ScentRemix</em> lets people reshape a scent by describing the changes they want.",
+        credits: "Gang Yu is the first author of <em>Sniffing Like a Pet</em>. Chih-Hung Lee and Yu Zhang share first authorship of <em>ScentRemix</em>.",
         link: ""
+    },
+    {
+        date: "2026-12-10",
+        title: "Our Smello Demo Wins the DOS Best Demonstration Award",
+        description: "At its 9th World Congress in Tokyo, the Digital Olfaction Society recognized our team’s work on “contextual olfactory intelligence.” We showed how <a href='#smello' class='text-teal-700 hover:underline'>Smello</a> uses an electronic nose and a language model to answer questions about household odors. Our PhD student <strong>Gang Yu</strong> accepted the award on behalf of the team.",
+        image: "./images/news/smello-demo.jpg",
+        imageAlt: "Smello, a tabletop robot with two blue eyes and an electronic nose",
+        caption: "Still from our Smello demo video.",
+        link: "https://digital-olfaction.com/news/dos-best-demonstration-award-2026/"
     },
     {
         date: "2026-11",
         title: "Two Papers with Hanyang University",
-        description: "Congratulations to <strong>Xueyi Zhou</strong> on two first-author papers! <a href='#daily52' class='text-teal-700 hover:underline'>Daily52</a>, published at CIKM 2026, captures the scents of 52 everyday items in open air. <a href='#amazona' class='text-teal-700 hover:underline'>Amazona</a>, published at ICHEC 2026, lets people search for perfumes using a scent they already like.",
+        description: "Congratulations to all our co-authors! <a href='#daily52' class='text-teal-700 hover:underline'>Daily52</a>, published at CIKM 2026, captures the scents of 52 everyday items in open air. <a href='#amazona' class='text-teal-700 hover:underline'>Amazona</a>, published at ICHEC 2026, lets people search for perfumes using a scent they already like.",
         link: ""
     },
     {
         date: "2026-10",
         title: "Smello Published in IEEE Transactions on Human-Machine Systems",
-        description: "Congratulations to <strong>Gang Yu</strong> and the team! Smello pairs an electronic nose with a language model so people can ask what they smell at home and follow up by voice.",
+        description: "Congratulations to all our co-authors! Smello pairs an electronic nose with a language model so people can ask what they smell at home and follow up by voice.",
         link: "https://doi.org/10.1109/THMS.2026.3737205"
     },
     {
@@ -27,7 +37,7 @@ const newsData = [
     {
         date: "2026-05-17",
         title: "Three Papers at IEEE ISOEN 2026",
-        description: "Congratulations to <strong>Chih-Hung Lee</strong>, <strong>Xueyi Zhou</strong>, and <strong>Gang Yu</strong>! Their papers explore how to recreate fruit scents, classify sauces using a model inspired by insect olfaction, and detect how odors spread.",
+        description: "Congratulations to all our co-authors on three papers exploring how to recreate fruit scents, classify sauces using a model inspired by insect olfaction, and detect how odors spread.",
         link: "https://www.isoen2026.org/"
     },
     {
@@ -161,6 +171,10 @@ const publicationsData = [
     },
     {
         id: "smello",
+        demoAward: {
+            label: "DOS 2026 Best Demonstration Award",
+            link: "https://digital-olfaction.com/news/dos-best-demonstration-award-2026/"
+        },
         title: "Smello: An Odor-Sensing Home Assistant Driven by Electronic Nose and LLM Voice Feedback",
         authors: "Yu, Gang; Dai, Diyang; Meng, Xianyi; Zhao, Hongyi; Xue, Yalin; Tang, Keyang; Lu, Qi",
         journal: "IEEE Transactions on Human-Machine Systems",
@@ -761,7 +775,7 @@ const teamData = {
         { name: 'Yang Lan', role: 'Research Assistant', link: '#', image: './images/team/lan-yang.png' },
         { name: 'Tao Guo', role: 'Research Assistant', link: '#', image: './images/team/guo-tao.png' },
         { name: 'Yuchi Sun', role: 'PhD Student', link: '#', image: './images/team/sun-yuchi.png' },
-        { name: 'Gang Yu', role: 'PhD Student', link: '#', image: './images/team/yu-gang.png' },
+        { name: 'Gang Yu', role: 'PhD Student', link: 'https://gordon7yu.github.io/myweb/', image: './images/team/yu-gang.png' },
         { name: 'Zhihong Li', role: 'PhD Student', link: '#', image: './images/team/li-zhihong.png' },
         { name: 'Yu Zhang', role: 'PhD Student', link: '#', image: './images/team/zhang-yu.png' }
     ]

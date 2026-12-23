@@ -101,6 +101,19 @@ function loadNews() {
             <p class="text-gray-600" style="font-size: 13px; line-height: 1.5;">
                 ${item.description}
             </p>
+            ${item.credits ? `
+                <p class="text-xs leading-relaxed text-gray-600 mt-2">${item.credits}</p>
+            ` : ''}
+            ${item.image ? `
+                <figure class="mt-3">
+                    <img src="${item.image}" alt="${item.imageAlt}" width="820" height="461" class="block w-full rounded">
+                    <figcaption class="text-xs leading-relaxed mt-1 text-gray-600">
+                        ${item.caption}
+                        <a href="${item.link}" target="_blank" rel="noopener noreferrer"
+                           class="text-teal-700 underline underline-offset-2 hover:text-teal-900">DOS announcement and award photo</a>
+                    </figcaption>
+                </figure>
+            ` : ''}
         </div>
     `).join('');
 }
@@ -410,6 +423,15 @@ function loadPublications() {
                 <!-- Right: Publication Info -->
                 <div class="md:col-span-2">
                     <h3 class="text-lg font-semibold mb-2">${pub.title}</h3>
+                    ${pub.demoAward ? `
+                        <a href="${pub.demoAward.link}" target="_blank" rel="noopener noreferrer"
+                           class="mb-2 inline-flex items-center gap-1.5 rounded bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-900 hover:underline">
+                            <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                                <path d="M7 3h10v7a5 5 0 0 1-10 0V3ZM7 5H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5M12 15v5m-4 1h8"/>
+                            </svg>
+                            ${pub.demoAward.label}
+                        </a>
+                    ` : ''}
                     <p class="text-gray-600 text-sm mb-1">${pub.authors}</p>
                     <p class="text-gray-500 text-sm mb-3">
                         <span class="italic">${pub.journal}</span>${pub.journal.includes(String(pub.year)) ? '' : ', ' + pub.year}
@@ -470,11 +492,11 @@ function loadTeam() {
                  class="w-full aspect-square object-cover rounded mb-3"
                  onerror="this.src='https://via.placeholder.com/200?text=${encodeURIComponent(member.name)}'">
             <h4 class="mb-1">
-                <a href="${member.link}" target="_blank" rel="noopener noreferrer" 
-                   class="text-teal-600 hover:text-teal-800 transition-colors" 
-                   style="font-size: 15px;">
-                    ${member.name}
-                </a>
+                ${member.link && member.link !== '#' ? `
+                    <a href="${member.link}" target="_blank" rel="noopener noreferrer"
+                       class="text-teal-700 underline underline-offset-2 hover:text-teal-900" style="font-size: 15px;"
+                       aria-label="${member.name}’s personal website">${member.name} <span aria-hidden="true">↗</span></a>
+                ` : `<span class="text-teal-600" style="font-size: 15px;">${member.name}</span>`}
             </h4>
             <p class="text-gray-600" style="font-size: 13px;">${member.role}</p>
         </div>
